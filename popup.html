@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <style>
+        :root {
+            /* Bảng màu hiện đại */
+            --primary: #6366f1;       /* Indigo */
+            --primary-hover: #4f46e5;
+            --success: #10b981;       /* Emerald */
+            --danger: #ef4444;        /* Red */
+            --danger-bg: #fef2f2;
+            --bg-color: #f8fafc;      /* Light Gray Blue */
+            --card-bg: #ffffff;
+            --text-main: #1e293b;     /* Slate 800 */
+            --text-sub: #64748b;      /* Slate 500 */
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            width: 300px;
+            padding: 20px;
+            margin: 0;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            box-sizing: border-box; /* Quan trọng để padding không làm vỡ layout */
+        }
+
+        /* Header */
+        h3 {
+            margin: 0 0 20px 0;
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        h3 span {
+            background: #e0e7ff;
+            color: var(--primary);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        /* Card Layout cho từng bước */
+        .step-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.2s;
+        }
+
+        .step-card:hover {
+            border-color: #cbd5e1;
+        }
+
+        .label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+            color: var(--text-sub);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* Buttons Style */
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        button:active:not(:disabled) {
+            transform: scale(0.96);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            background-color: #e2e8f0 !important;
+            color: #94a3b8 !important;
+            box-shadow: none !important;
+        }
+
+        /* Button Colors */
+        #pickElement {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.3);
+        }
+
+        #pickElement:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        #bindKey {
+            background: var(--success);
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.3);
+        }
+
+        #bindKey:hover:not(:disabled) {
+            background: #059669;
+            transform: translateY(-1px);
+        }
+
+        #clearAll {
+            background: transparent;
+            color: var(--danger);
+            border: 1px dashed var(--danger);
+            margin-top: 5px;
+        }
+
+        #clearAll:hover {
+            background: var(--danger-bg);
+            border-style: solid;
+        }
+
+        /* Status Indicator Style */
+        .status {
+            margin-top: 10px;
+            font-size: 12px;
+            color: var(--text-sub);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            padding: 0;
+        }
+
+        /* Dấu chấm trạng thái */
+        .status::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #cbd5e1; /* Màu xám mặc định */
+            transition: background-color 0.3s;
+        }
+
+        .status.active {
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .status.active::before {
+            background-color: var(--success);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+        }
+
+        /* Footer & Author */
+        .footer {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .author {
+            margin-top: 15px;
+            font-size: 11px;
+            color: #94a3b8;
+            font-weight: 500;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .author b {
+            color: var(--primary);
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+    <h3>⚡ <span>Custom Hotkey</span></h3>
+
+    <div class="step-card">
+        <span class="label">Bước 1: Mục tiêu</span>
+        <button id="pickElement">
+            🎯 Chọn element
+        </button>
+        <div id="elementStatus" class="status">Chưa chọn element</div>
+    </div>
+
+    <div class="step-card">
+        <span class="label">Bước 2: Hành động</span>
+        <button id="bindKey" disabled>
+            ⌨️ Gán phím tắt
+        </button>
+        <div id="keyStatus" class="status">Chưa gán phím</div>
+    </div>
+
+    <div class="footer">
+        <button id="clearAll">
+            🗑️ Xóa cài đặt trang này
+        </button>
+        
+        <div class="author">
+            Dev by <b>Hùng Te</b>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>
