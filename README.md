@@ -1,3 +1,8 @@
+<div align="center">
+
+<img src="128.png" width="180"/>
+
+</div>
 # 🔥 Auto Hotkey Extension
 
 Một Chrome Extension giúp tự động hóa thao tác bàn phím (hotkey automation) để tăng tốc workflow khi làm việc hoặc học tập.
@@ -19,7 +24,7 @@ Extension hoạt động trực tiếp trên trình duyệt Chrome thông qua h�
 
 ## 📂 Cấu trúc Project
 
-```
+```bash
 Auto-Hotkey/
 │
 ├── manifest.json      # Cấu hình extension
@@ -51,7 +56,7 @@ Hoặc tải ZIP về máy.
 
 Truy cập:
 
-```
+```bash
 chrome://extensions
 ```
 
@@ -66,6 +71,7 @@ Góc trên bên phải → bật **Developer mode**
 ### 4️⃣ Load Extension
 
 👉 Chọn **Load unpacked**
+
 👉 Trỏ tới thư mục project
 
 Xong ✅ Extension sẽ xuất hiện trên thanh Chrome.
@@ -121,10 +127,9 @@ GitHub: https://github.com/behungte123
 
 ## ⭐ Đóng góp
 
-Nếu project hữu ích, hãy:
+Nếu project hữu ích hãy:
 
-⭐ Star repo
-🍴 Fork project
-🚀 Gửi Pull Request
+⭐ Star repo để ủng hộ nhé!
 
 ---
+Made with ❤️ by Mạnh Hùng
