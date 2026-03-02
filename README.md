@@ -3,7 +3,8 @@
 <img src="128.png" width="180"/>
 
 </div>
-# 🔥 Auto Hotkey Extension
+
+## 🔥 Auto Hotkey Extension
 
 Một Chrome Extension giúp tự động hóa thao tác bàn phím (hotkey automation) để tăng tốc workflow khi làm việc hoặc học tập.
 
