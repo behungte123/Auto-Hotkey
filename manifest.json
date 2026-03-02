@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Custom Hotkey",
-  "version": "1.0",
-  "description": "Gán phím tắt cho bất kỳ element nào trên trang web",
+  "version": "2.0",
+  "description": "Gán nhiều phím tắt cho bất kỳ element nào trên trang web",
   "permissions": ["storage", "activeTab", "scripting"],
   "action": {
     "default_popup": "popup.html",

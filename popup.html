@@ -5,182 +5,319 @@
     <meta charset="UTF-8">
     <style>
         :root {
-            /* Bảng màu hiện đại */
-            --primary: #6366f1;       /* Indigo */
+            --primary: #6366f1;
             --primary-hover: #4f46e5;
-            --success: #10b981;       /* Emerald */
-            --danger: #ef4444;        /* Red */
+            --primary-light: #e0e7ff;
+            --success: #10b981;
+            --danger: #ef4444;
             --danger-bg: #fef2f2;
-            --bg-color: #f8fafc;      /* Light Gray Blue */
+            --bg-color: #f8fafc;
             --card-bg: #ffffff;
-            --text-main: #1e293b;     /* Slate 800 */
-            --text-sub: #64748b;      /* Slate 500 */
-            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --text-main: #1e293b;
+            --text-sub: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
         }
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            width: 300px;
-            padding: 20px;
+            width: 340px;
+            padding: 16px;
             margin: 0;
             background-color: var(--bg-color);
             color: var(--text-main);
-            box-sizing: border-box; /* Quan trọng để padding không làm vỡ layout */
         }
 
         /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
         h3 {
-            margin: 0 0 20px 0;
-            font-size: 18px;
+            margin: 0;
+            font-size: 17px;
             font-weight: 800;
             color: var(--text-main);
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 7px;
         }
 
         h3 span {
-            background: #e0e7ff;
+            background: var(--primary-light);
             color: var(--primary);
-            padding: 4px 10px;
+            padding: 3px 9px;
             border-radius: 8px;
-            font-size: 14px;
+            font-size: 13px;
         }
 
-        /* Card Layout cho từng bước */
-        .step-card {
-            background: var(--card-bg);
-            border-radius: 12px;
-            padding: 15px;
-            margin-bottom: 15px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-            border: 1px solid #e2e8f0;
-            transition: transform 0.2s;
-        }
-
-        .step-card:hover {
-            border-color: #cbd5e1;
-        }
-
-        .label {
+        .domain-badge {
             font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            font-weight: 700;
             color: var(--text-sub);
-            margin-bottom: 10px;
-            display: block;
+            background: var(--border);
+            padding: 3px 8px;
+            border-radius: 20px;
+            max-width: 160px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
-        /* Buttons Style */
-        button {
-            width: 100%;
-            padding: 12px;
+        /* Hotkey List */
+        #hotkeyList {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 10px;
+            max-height: 320px;
+            overflow-y: auto;
+        }
+
+        #hotkeyList::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        #hotkeyList::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        #hotkeyList::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 2px;
+        }
+
+        .hotkey-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 11px 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+
+        .hotkey-item:hover {
+            border-color: #a5b4fc;
+            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.08);
+        }
+
+        .hotkey-index {
+            width: 24px;
+            height: 24px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .hotkey-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        /* Editable name */
+        .hotkey-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 6px;
+            cursor: text;
             border: none;
-            border-radius: 8px;
-            font-size: 14px;
+            border-bottom: 1px solid transparent;
+            background: transparent;
+            padding: 0;
+            width: 100%;
+            outline: none;
+            font-family: inherit;
+            transition: border-color 0.15s;
+        }
+
+        .hotkey-name:hover {
+            border-bottom-color: #e2e8f0;
+        }
+
+        .hotkey-name:focus {
+            border-bottom-color: var(--primary);
+        }
+
+        /* Info rows */
+        .hotkey-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .meta-row {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            color: var(--text-sub);
+        }
+
+        .meta-label {
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            color: #94a3b8;
+            width: 18px;
+            flex-shrink: 0;
+        }
+
+        .meta-value {
+            font-family: 'SF Mono', 'Fira Code', Consolas, monospace;
+            font-size: 11px;
+            color: #475569;
+            background: #f1f5f9;
+            padding: 1px 6px;
+            border-radius: 4px;
+            max-width: 150px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .meta-value.empty {
+            font-family: inherit;
+            font-style: italic;
+            color: #94a3b8;
+            background: transparent;
+            padding: 1px 0;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #cbd5e1;
+            flex-shrink: 0;
+        }
+
+        .status-dot.complete {
+            background: #10b981;
+        }
+
+        .status-dot.partial {
+            background: #f59e0b;
+        }
+
+        .hotkey-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            flex-shrink: 0;
+        }
+
+        .btn-icon {
+            width: 26px;
+            height: 26px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            transition: all 0.15s;
+            flex-shrink: 0;
+        }
+
+        .btn-pick {
+            background: #ede9fe;
+            color: #7c3aed;
+        }
+
+        .btn-pick:hover {
+            background: #ddd6fe;
+        }
+
+        .btn-bind {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .btn-bind:hover {
+            background: #a7f3d0;
+        }
+
+        .btn-bind:disabled {
+            background: #f1f5f9;
+            color: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .btn-delete {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .btn-delete:hover {
+            background: #fecaca;
+        }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-sub);
+            font-size: 13px;
+        }
+
+        .empty-state .empty-icon {
+            font-size: 28px;
+            margin-bottom: 6px;
+        }
+
+        /* Add button */
+        #addHotkey {
+            width: 100%;
+            padding: 10px;
+            border: 2px dashed #a5b4fc;
+            border-radius: 10px;
+            background: transparent;
+            color: var(--primary);
+            font-size: 13px;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.2s;
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
+            margin-bottom: 10px;
         }
 
-        button:active:not(:disabled) {
-            transform: scale(0.96);
-        }
-
-        button:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-            background-color: #e2e8f0 !important;
-            color: #94a3b8 !important;
-            box-shadow: none !important;
-        }
-
-        /* Button Colors */
-        #pickElement {
-            background: var(--primary);
-            color: white;
-            box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.3);
-        }
-
-        #pickElement:hover {
-            background: var(--primary-hover);
-            transform: translateY(-1px);
-        }
-
-        #bindKey {
-            background: var(--success);
-            color: white;
-            box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.3);
-        }
-
-        #bindKey:hover:not(:disabled) {
-            background: #059669;
-            transform: translateY(-1px);
-        }
-
-        #clearAll {
-            background: transparent;
-            color: var(--danger);
-            border: 1px dashed var(--danger);
-            margin-top: 5px;
-        }
-
-        #clearAll:hover {
-            background: var(--danger-bg);
+        #addHotkey:hover {
+            background: var(--primary-light);
             border-style: solid;
         }
 
-        /* Status Indicator Style */
-        .status {
-            margin-top: 10px;
-            font-size: 12px;
-            color: var(--text-sub);
+        /* Footer */
+        .footer {
             display: flex;
             align-items: center;
-            gap: 8px;
-            background: transparent;
-            padding: 0;
-        }
-
-        /* Dấu chấm trạng thái */
-        .status::before {
-            content: '';
-            display: inline-block;
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background-color: #cbd5e1; /* Màu xám mặc định */
-            transition: background-color 0.3s;
-        }
-
-        .status.active {
-            color: var(--text-main);
-            font-weight: 500;
-        }
-
-        .status.active::before {
-            background-color: var(--success);
-            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
-        }
-
-        /* Footer & Author */
-        .footer {
-            margin-top: 20px;
-            text-align: center;
+            justify-content: space-between;
         }
 
         .author {
-            margin-top: 15px;
             font-size: 11px;
             color: #94a3b8;
             font-weight: 500;
             display: flex;
-            justify-content: center;
             align-items: center;
             gap: 4px;
         }
@@ -189,36 +326,71 @@
             color: var(--primary);
             font-weight: 700;
         }
+
+        #clearAll {
+            font-size: 11px;
+            padding: 5px 10px;
+            border: 1px dashed var(--danger);
+            border-radius: 7px;
+            background: transparent;
+            color: var(--danger);
+            cursor: pointer;
+            transition: all 0.15s;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        #clearAll:hover {
+            background: var(--danger-bg);
+            border-style: solid;
+        }
+
+        /* Active editing indicator */
+        .editing-hint {
+            font-size: 11px;
+            color: var(--primary);
+            background: var(--primary-light);
+            padding: 6px 10px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: none;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .editing-hint.show {
+            display: flex;
+        }
     </style>
 </head>
 
 <body>
-    <h3>⚡ <span>Custom Hotkey</span></h3>
-
-    <div class="step-card">
-        <span class="label">Bước 1: Mục tiêu</span>
-        <button id="pickElement">
-            🎯 Chọn element
-        </button>
-        <div id="elementStatus" class="status">Chưa chọn element</div>
+    <div class="header">
+        <h3>⚡ <span>Custom Hotkey</span></h3>
+        <div class="domain-badge" id="domainBadge">...</div>
     </div>
 
-    <div class="step-card">
-        <span class="label">Bước 2: Hành động</span>
-        <button id="bindKey" disabled>
-            ⌨️ Gán phím tắt
-        </button>
-        <div id="keyStatus" class="status">Chưa gán phím</div>
+    <div class="editing-hint" id="editingHint">
+        <span>✏️</span>
+        <span id="editingHintText">Đang chỉnh sửa hotkey #1</span>
     </div>
+
+    <div id="hotkeyList">
+        <div class="empty-state">
+            <div class="empty-icon">⌨️</div>
+            <div>Chưa có hotkey nào</div>
+            <div style="font-size:12px;margin-top:4px;">Nhấn "+ Thêm hotkey mới" để bắt đầu</div>
+        </div>
+    </div>
+
+    <button id="addHotkey">
+        ＋ Thêm hotkey mới
+    </button>
 
     <div class="footer">
-        <button id="clearAll">
-            🗑️ Xóa cài đặt trang này
-        </button>
-        
-        <div class="author">
-            Dev by <b>Hùng Te</b>
-        </div>
+        <div class="author">Dev by <b>Hùng Te</b></div>
+        <button id="clearAll">🗑️ Xóa tất cả</button>
     </div>
 
     <script src="popup.js"></script>
